@@ -617,3 +617,18 @@ fieldset.field legend + * { clear: both; }
   .btn { width: 100%; justify-content: center; }
   .btn-row .btn { width: auto; }
 }
+
+/* Careers page ----------------------------------------------------------- */
+.careers-hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+.careers-photo { margin: 0; position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/5; max-height: 440px; border: 3px solid rgba(255,255,255,.15); }
+.careers-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+.careers-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 12px; font-size: .88rem; font-weight: 600; color: #fff; background: linear-gradient(to top, rgba(15,25,40,.8), rgba(15,25,40,0)); }
+.careers-gallery { grid-template-columns: repeat(2,1fr); max-width: 980px; margin: 0 auto; }
+.careers-gallery .gallery-item { padding: 0; box-shadow: var(--shadow); }
+@media (max-width: 860px) {
+  .careers-hero { grid-template-columns: 1fr; gap: 28px; }
+  .careers-photo { aspect-ratio: 4/3; max-height: none; }
+}
+@media (max-width: 620px) {
+  .careers-gallery { grid-template-columns: 1fr; }
+}
