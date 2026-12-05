@@ -637,3 +637,8 @@ fieldset.field legend + * { clear: both; }
 .prose figure { margin: 26px 0 30px; }
 .prose figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 .prose figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+
+/* Gallery before & after */
+.gallery-item:has(> img) { padding: 0; background: var(--steel); }
+.ba-grid { grid-template-columns: repeat(2,1fr); max-width: 1000px; margin: 0 auto 64px; }
+@media (max-width: 620px) { .ba-grid { grid-template-columns: 1fr; } }
