@@ -446,6 +446,9 @@ fieldset.field legend + * { clear: both; }
   padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: .9rem;
 }
 .bg-slate .pill { background: rgba(255,255,255,.08); color:#dfe7f0; border-color: rgba(255,255,255,.14); }
+a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+a.pill:hover { border-color: currentColor; }
+.bg-slate a.pill:hover { color:#fff; }
 
 /* Breadcrumbs ------------------------------------------------------------ */
 .crumbs { background: var(--steel); padding: 14px 0; font-size: .88rem; color: var(--muted); border-bottom: 1px solid var(--line); }
