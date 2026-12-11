@@ -112,4 +112,26 @@
       io.observe(el);
     });
   }
+  // Count up the plain numbers in the stats band when it scrolls into view
+  var nums = document.querySelectorAll(".stat .num");
+  if (!prefersReduced && "IntersectionObserver" in window && nums.length) {
+    var cio = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(entry.target);
+        var el = entry.target, m = /^(\d+)(\+?)$/.exec(el.textContent.trim());
+        if (!m) return;
+        var end = +m[1], suf = m[2], t0 = null, dur = 1100;
+        var step = function (t) {
+          if (!t0) t0 = t;
+          var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(end * e) + suf;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        el.textContent = "0" + suf;
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { cio.observe(n); });
+  }
 })();
