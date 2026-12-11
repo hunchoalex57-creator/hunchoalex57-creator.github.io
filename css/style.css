@@ -642,3 +642,7 @@ fieldset.field legend + * { clear: both; }
 .gallery-item:has(> img) { padding: 0; background: var(--steel); }
 .ba-grid { grid-template-columns: repeat(2,1fr); max-width: 1000px; margin: 0 auto 64px; }
 @media (max-width: 620px) { .ba-grid { grid-template-columns: 1fr; } }
+
+/* Job pay line on careers */
+.job-pay { margin-top: 16px; padding: 10px 14px; border-radius: 10px; background: #eef4fb; border: 1px solid #cfe0f3; color: #12345e; font-size: .95rem; }
+.job-pay strong { color: #1d4e89; }
