@@ -740,5 +740,6 @@ fieldset.field legend + * { clear: both; }
 @media (max-width: 760px) {
   .hero { padding: 72px 0 64px; }
   .hero::before { background-position: 70% 60%; }
-  .hero-facts li { padding: 0 12px; font-size: .86rem; }
+  .hero-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .hero-facts li, .hero-facts li:first-child { padding: 0 0 0 12px; border-left: 2px solid var(--accent); font-size: .86rem; }
 }
