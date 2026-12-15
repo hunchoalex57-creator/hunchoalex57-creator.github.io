@@ -102,10 +102,18 @@
               <option>Not sure — need advice</option>
             </select>
           </div>
+          <div class="field"><label for="f-material">Do you have the material? <span class="req">*</span></label>
+            <select id="f-material" name="material" required>
+              <option value="">Select…</option>
+              <option>Yes, I have the material (labour only)</option>
+              <option>No, please supply the material</option>
+              <option>Not sure yet, need advice</option>
+            </select>
+          </div>
           <div class="field-row">
             <div class="field"><label for="f-sqft">Approx. Square Footage</label><input id="f-sqft" type="text" name="sqft" placeholder="e.g. 800 sq ft (if known)"></div>
-            <div class="field"><label for="f-timeline">Ideal Timeline</label>
-              <select id="f-timeline" name="timeline">
+            <div class="field"><label for="f-timeline">When do you want it done? <span class="req">*</span></label>
+              <select id="f-timeline" name="timeline" required>
                 <option value="">Select…</option>
                 <option>As soon as possible</option>
                 <option>Within a few weeks</option>
@@ -116,8 +124,8 @@
           </div>
           <div class="field"><label for="f-details">Project Details</label><textarea id="f-details" name="details" placeholder="Tell us about the space, current flooring, and anything else we should know…"></textarea></div>
           <div class="field">
-            <span class="field-label">Have Photos? (optional)</span>
-            <p class="form-note"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Photos help us give the most accurate quote. After submitting, just text them to <a href="sms:+14168898273">416-889-8273</a> — quick and easy.</p>
+            <span class="field-label">Photos of the area</span>
+            <p class="form-note" style="font-size:1rem;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Photos let us quote you fastest, often without a site visit. After you send this form, text 2–3 photos of the floor to <a href="sms:+14168898273">416-889-8273</a> with your name.</p>
           </div>
           <div class="field">
             <label for="f-contact_pref">Preferred Contact Method</label>
