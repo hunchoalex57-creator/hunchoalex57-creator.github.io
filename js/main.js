@@ -76,33 +76,83 @@
     el.textContent = new Date().getFullYear();
   });
 
-  // Elevate the sticky header once the page is scrolled
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("scrolled", window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  // Subtle scroll-reveal for content blocks (skips users who prefer reduced motion)
   var prefersReduced =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Back-to-top button (added on every page that has the site header)
+  var header = document.querySelector(".site-header");
+  var toTop = null;
+  if (header) {
+    toTop = document.createElement("button");
+    toTop.type = "button";
+    toTop.className = "to-top";
+    toTop.setAttribute("aria-label", "Back to top");
+    toTop.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+    toTop.tabIndex = -1;
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+      var brand = document.querySelector(".brand");
+      if (brand) brand.focus({ preventScroll: true });
+    });
+    document.body.appendChild(toTop);
+  }
+
+  // Frost the sticky header and show the back-to-top button once scrolled
+  if (header) {
+    var ticking = false;
+    var onScroll = function () {
+      ticking = false;
+      var y = window.scrollY;
+      header.classList.toggle("scrolled", y > 8);
+      if (toTop) {
+        var show = y > 700;
+        if (show !== toTop.classList.contains("show")) {
+          toTop.classList.toggle("show", show);
+          toTop.tabIndex = show ? 0 : -1;
+        }
+      }
+    };
+    onScroll();
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Fade sections in as they scroll into view, once each (skips users who prefer reduced motion)
   var revealTargets = document.querySelectorAll(
-    ".section-head, .card, .stat, .step, .quote-card, .gallery-item, .info-item, .split .media"
+    ".section-head, .card, .stat, .step, .quote-card, .gallery-item, .info-item, .split .media, .faq-item, .cta-band .container"
   );
   if (!prefersReduced && "IntersectionObserver" in window && revealTargets.length) {
     revealTargets.forEach(function (el) {
       el.classList.add("reveal");
+      // Items side by side in a grid follow one after another
+      var i = 0, sib = el.previousElementSibling;
+      while (sib && i < 5) {
+        if (sib.classList.contains("reveal")) i++;
+        sib = sib.previousElementSibling;
+      }
+      if (i) el.style.transitionDelay = i * 70 + "ms";
     });
     var io = new IntersectionObserver(
       function (entries, obs) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            obs.unobserve(entry.target);
+            var el = entry.target;
+            el.classList.add("in");
+            obs.unobserve(el);
+            // Drop the stagger once shown so hover effects stay quick
+            if (el.style.transitionDelay) {
+              setTimeout(function () { el.style.transitionDelay = ""; }, 1000);
+            }
           }
         });
       },
